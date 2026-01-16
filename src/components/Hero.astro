@@ -1,0 +1,59 @@
+---
+import Icons from "./Icons.astro";
+---
+
+<section class="relative overflow-hidden py-20 md:py-32">
+  <!-- Background Glow Effect Sutil -->
+  <div class="absolute inset-0 bg-gradient-to-br from-radio-neon/5 via-transparent to-radio-magenta/5"></div>
+  
+  <!-- Partículas flotantes más sutiles -->
+  <div class="absolute top-20 left-10 w-32 h-32 bg-radio-neon/10 rounded-full blur-3xl animate-float opacity-50"></div>
+  <div class="absolute bottom-20 right-10 w-40 h-40 bg-radio-magenta/10 rounded-full blur-3xl animate-float opacity-50" style="animation-delay: 1s;"></div>
+  
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="mb-8 animate-scale-in">
+        <div class="inline-block glass rounded-full p-5 mb-2">
+          <Icons name="radio" class="text-radio-neon" size={56} />
+        </div>
+      </div>
+      
+      <!-- Título mejorado con mejor contraste y optimizado para LCP -->
+      <h1 class="font-title text-4xl md:text-6xl lg:text-7xl mb-6 tracking-widest">
+        <span class="block text-radio-neon drop-shadow-[0_0_20px_rgba(46,242,194,0.5)] will-change-transform">
+          RADIO
+        </span>
+        <span class="block text-radio-cyan drop-shadow-[0_0_20px_rgba(61,169,252,0.5)] will-change-transform">
+          TIZAYUCA
+        </span>
+        <span class="block text-radio-magenta drop-shadow-[0_0_20px_rgba(200,75,255,0.5)] will-change-transform">
+          DIGITAL
+        </span>
+      </h1>
+      
+      <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed animate-slide-in-up" style="animation-delay: 0.2s;">
+        La mejor música, noticias y entretenimiento para Tizayuca y toda la región.
+        <span class="block mt-2 text-radio-neon font-semibold">Escucha en vivo, 24/7.</span>
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-in-up" style="animation-delay: 0.4s;">
+        <button class="px-8 py-4 glass-strong text-white font-title font-bold rounded-xl hover:shadow-glow transition-all transform hover:scale-105 tracking-widest border border-radio-neon/40 group">
+          <span class="flex items-center justify-center gap-2">
+            <Icons name="play" class="text-radio-neon group-hover:text-radio-cyan transition-colors" size={20} />
+            <span class="bg-gradient-to-r from-radio-neon to-radio-cyan bg-clip-text text-transparent">
+              ESCUCHAR AHORA
+            </span>
+          </span>
+        </button>
+        <button class="px-8 py-4 glass border border-radio-cyan/50 text-white font-title font-bold rounded-xl hover:border-radio-cyan hover:shadow-glowMagenta transition-all transform hover:scale-105 tracking-widest glass-hover group">
+          <span class="flex items-center justify-center gap-2">
+            <Icons name="calendar" class="text-radio-cyan group-hover:text-radio-magenta transition-colors" size={20} />
+            <span class="bg-gradient-to-r from-radio-cyan to-radio-magenta bg-clip-text text-transparent">
+              VER PROGRAMACIÓN
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

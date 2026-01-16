@@ -1,0 +1,82 @@
+---
+import Icons from "./Icons.astro";
+
+const currentShow = {
+  name: "Noche Digital",
+  host: "Ana Martínez",
+  time: "8:00 PM - 12:00 AM",
+  description: "La mejor música electrónica y ambiente nocturno para acompañar tus noches",
+};
+
+const siteUrl = Astro.site || "https://radiotizayuca.com";
+---
+
+<section class="py-16 relative overflow-hidden" itemscope itemtype="https://schema.org/BroadcastEvent">
+  <div class="absolute inset-0 bg-gradient-to-b from-radio-gray/30 to-transparent"></div>
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center gap-3 mb-6 animate-slide-in-up">
+        <span class="relative flex h-4 w-4">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500"></span>
+        </span>
+        <Icons name="radio" class="text-radio-neon animate-float" size={24} />
+        <h2 class="font-title text-2xl md:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-radio-neon to-radio-cyan tracking-widest">
+          PROGRAMA EN VIVO
+        </h2>
+      </div>
+
+      <div class="glass-strong glass-hover rounded-2xl p-6 md:p-8 animate-scale-in">
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-4">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <Icons name="music" class="text-radio-neon animate-float" size={20} />
+              <h3 class="font-title text-xl md:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-radio-neon via-radio-cyan to-radio-magenta tracking-widest" itemprop="name">
+                {currentShow.name}
+              </h3>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <Icons name="mic" class="text-radio-cyan" size={16} />
+              <p class="text-radio-cyan font-semibold" itemprop="performer" itemscope itemtype="https://schema.org/Person">
+                <span itemprop="name">{currentShow.host}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icons name="clock" class="text-gray-400" size={16} />
+              <time class="text-gray-400 text-sm" itemprop="startDate" datetime={new Date().toISOString()}>
+                {currentShow.time}
+              </time>
+            </div>
+          </div>
+          <div class="glass px-4 py-2 border border-red-500/50 rounded-xl animate-pulse-glow">
+            <span class="text-red-400 font-title text-sm uppercase tracking-widest flex items-center gap-2">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+              </span>
+              EN VIVO
+            </span>
+          </div>
+        </div>
+        <p class="text-gray-300 leading-relaxed" itemprop="description">{currentShow.description}</p>
+      </div>
+      
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BroadcastEvent",
+        "name": currentShow.name,
+        "description": currentShow.description,
+        "startDate": new Date().toISOString(),
+        "broadcastOfEvent": {
+          "@type": "Event",
+          "name": currentShow.name,
+          "performer": {
+            "@type": "Person",
+            "name": currentShow.host
+          }
+        },
+        "isLiveBroadcast": true
+      })} />
+    </div>
+  </div>
+</section>

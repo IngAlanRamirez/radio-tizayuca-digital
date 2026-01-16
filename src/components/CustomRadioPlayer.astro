@@ -1,0 +1,379 @@
+---
+import Icons from "./Icons.astro";
+
+// Componente de reproductor personalizado
+// Obtener información del stream del servidor
+const RADIO_SERVER_URL = 'https://sp3.servidorrprivado.com/cp/widgets/player/?p=8010';
+
+let streamUrl = '';
+let stationName = 'Radio Tizayuca Digital';
+let currentTrack = 'En Vivo';
+
+// URLs comunes para streams de radio (intentar en orden)
+const possibleStreamUrls = [
+  'https://sp3.servidorrprivado.com:8010/stream',
+  'https://sp3.servidorrprivado.com:8010/;',
+  'https://sp3.servidorrprivado.com:8010/listen.pls',
+  'https://sp3.servidorrprivado.com:8010/radio.mp3',
+  'http://sp3.servidorrprivado.com:8010/stream',
+];
+
+// Usar la primera URL como predeterminada
+streamUrl = possibleStreamUrls[0];
+
+try {
+  // Intentar obtener la información del widget para extraer la URL del stream
+  const response = await fetch(RADIO_SERVER_URL, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0',
+    },
+  });
+  
+  if (response.ok) {
+    const html = await response.text();
+    
+    // Buscar la URL del stream en el HTML (puede estar en diferentes formatos)
+    // Patrones comunes: .m3u8, .mp3, .pls, o en variables JavaScript
+    const streamMatch = html.match(/(https?:\/\/[^\s"']+\.(?:m3u8|mp3|pls|aac))/i) ||
+                       html.match(/stream["']?\s*[:=]\s*["']([^"']+)["']/i) ||
+                       html.match(/source["']?\s*[:=]\s*["']([^"']+)["']/i) ||
+                       html.match(/url["']?\s*[:=]\s*["']([^"']+8010[^"']*)["']/i);
+    
+    if (streamMatch) {
+      streamUrl = streamMatch[1] || streamMatch[2] || streamUrl;
+    }
+    
+    // Intentar extraer el nombre de la estación o track actual
+    const nameMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i) ||
+                       html.match(/station["']?\s*[:=]\s*["']([^"']+)["']/i);
+    
+    if (nameMatch) {
+      stationName = nameMatch[1] || nameMatch[2] || stationName;
+    }
+  }
+} catch (error) {
+  console.error('Error fetching radio info:', error);
+  // Ya tenemos streamUrl predeterminada
+}
+---
+
+<div class="custom-radio-player">
+  <div class="flex items-center gap-2 sm:gap-3 glass glass-hover rounded-lg sm:rounded-xl px-2 sm:px-4 py-2 sm:py-3 animate-scale-in">
+    <button 
+      id="play-pause-btn"
+      class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full glass-strong flex items-center justify-center transition-all hover:scale-110 hover:animate-pulse-glow flex-shrink-0 group"
+      aria-label="Reproducir/Pausar"
+    >
+      <span id="play-icon" class="text-radio-neon group-hover:text-radio-cyan transition-colors">
+        <Icons name="play" class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" size={24} />
+      </span>
+      <span id="pause-icon" class="text-radio-neon group-hover:text-radio-cyan transition-colors hidden">
+        <Icons name="pause" class="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" size={24} />
+      </span>
+    </button>
+    
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+        <Icons name="music" class="text-radio-neon animate-float flex-shrink-0 hidden sm:block" size={16} />
+        <p id="station-name" class="text-xs sm:text-sm font-title text-transparent bg-clip-text bg-gradient-to-r from-radio-neon to-radio-cyan truncate">
+          {stationName}
+        </p>
+      </div>
+      <p id="current-track" class="text-[10px] sm:text-xs text-gray-300 truncate sm:ml-6">
+        {currentTrack}
+      </p>
+      <div class="h-1 sm:h-1.5 bg-radio-gray/50 rounded-full mt-1 sm:mt-2 overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-radio-neon via-radio-cyan to-radio-magenta rounded-full w-0 transition-all duration-300 animate-shimmer"></div>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+      <button 
+        id="volume-btn"
+        class="text-radio-neon hover:text-radio-cyan transition-all hover:scale-110 p-1 sm:p-2 rounded-lg glass-hover hidden sm:flex"
+        aria-label="Volumen"
+      >
+        <span id="volume-on-icon">
+          <Icons name="volume" size={18} />
+        </span>
+        <span id="volume-off-icon" class="hidden">
+          <Icons name="volume-off" size={18} />
+        </span>
+      </button>
+      <input 
+        type="range" 
+        min="0" 
+        max="100" 
+        value="75" 
+        id="volume-slider"
+        class="w-12 sm:w-16 md:w-20 h-1 sm:h-1.5 bg-radio-gray/50 rounded-lg appearance-none cursor-pointer accent-radio-neon hover:accent-radio-cyan transition-all hidden sm:block" 
+      />
+    </div>
+  </div>
+</div>
+
+<!-- Audio element oculto -->
+<audio 
+  id="radio-audio" 
+  preload="auto"
+  autoplay
+  crossorigin="anonymous"
+  style="display: none;"
+>
+  {streamUrl && <source id="radio-stream" src={streamUrl} type="audio/mpeg">}
+  Tu navegador no soporta el elemento de audio.
+</audio>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const volumeSlider = document.getElementById('volume-slider') as HTMLInputElement;
+    const volumeBtn = document.getElementById('volume-btn');
+    const volumeOnIcon = document.getElementById('volume-on-icon');
+    const volumeOffIcon = document.getElementById('volume-off-icon');
+    const audioElement = document.getElementById('radio-audio') as HTMLAudioElement;
+    const progressBar = document.getElementById('progress-bar');
+    const currentTrackEl = document.getElementById('current-track');
+    
+    // Asegurar que los iconos estén ocultos/mostrados correctamente al inicio
+    if (playIcon && pauseIcon) {
+      playIcon.classList.remove('hidden');
+      pauseIcon.classList.add('hidden');
+    }
+    
+    if (!audioElement || !playPauseBtn) return;
+    
+    let isPlaying = false;
+    let wasPlayingBeforeMute = false;
+    
+    // Configurar volumen inicial
+    if (volumeSlider) {
+      audioElement.volume = parseInt(volumeSlider.value) / 100;
+      
+      volumeSlider.addEventListener('input', (e) => {
+        const volume = parseInt((e.target as HTMLInputElement).value) / 100;
+        audioElement.volume = volume;
+        
+        // Mostrar/ocultar icono de mute
+        if (volume === 0) {
+          volumeOnIcon?.classList.add('hidden');
+          volumeOffIcon?.classList.remove('hidden');
+        } else {
+          volumeOnIcon?.classList.remove('hidden');
+          volumeOffIcon?.classList.add('hidden');
+        }
+      });
+    }
+    
+    // Control de mute/unmute
+    if (volumeBtn) {
+      volumeBtn.addEventListener('click', () => {
+        if (audioElement.volume > 0) {
+          wasPlayingBeforeMute = !audioElement.paused;
+          audioElement.volume = 0;
+          if (volumeSlider) volumeSlider.value = '0';
+          volumeOnIcon?.classList.add('hidden');
+          volumeOffIcon?.classList.remove('hidden');
+        } else {
+          audioElement.volume = wasPlayingBeforeMute ? 0.75 : 0.75;
+          if (volumeSlider) volumeSlider.value = '75';
+          volumeOnIcon?.classList.remove('hidden');
+          volumeOffIcon?.classList.add('hidden');
+        }
+      });
+    }
+    
+    // Control de play/pause
+    playPauseBtn.addEventListener('click', async () => {
+      try {
+        if (!isPlaying) {
+          // Intentar reproducir
+          await audioElement.play();
+          isPlaying = true;
+          playIcon?.classList.add('hidden');
+          pauseIcon?.classList.remove('hidden');
+          
+          if (progressBar) {
+            progressBar.style.width = '100%';
+          }
+          
+          if (currentTrackEl) {
+            currentTrackEl.textContent = 'Reproduciendo...';
+          }
+        } else {
+          audioElement.pause();
+          isPlaying = false;
+          playIcon?.classList.remove('hidden');
+          pauseIcon?.classList.add('hidden');
+          
+          if (progressBar) {
+            progressBar.style.width = '0%';
+          }
+        }
+      } catch (error) {
+        console.error('Error al reproducir:', error);
+        // Si falla, intentar con URLs alternativas
+        const source = document.getElementById('radio-stream') as HTMLSourceElement;
+        if (source) {
+          const alternativeUrls = [
+            'https://sp3.servidorrprivado.com:8010/stream',
+            'https://sp3.servidorrprivado.com:8010/;',
+            'http://sp3.servidorrprivado.com:8010/stream',
+          ];
+          
+          for (const url of alternativeUrls) {
+            if (source.src !== url) {
+              source.src = url;
+              audioElement.load();
+              try {
+                await audioElement.play();
+                isPlaying = true;
+                playIcon?.classList.add('hidden');
+                pauseIcon?.classList.remove('hidden');
+                if (currentTrackEl) {
+                  currentTrackEl.textContent = 'Reproduciendo...';
+                }
+                break; // Si funciona, salir del loop
+              } catch (e) {
+                console.log(`Error con URL ${url}:`, e);
+                continue; // Intentar siguiente URL
+              }
+            }
+          }
+        }
+      }
+    });
+    
+    // Manejar eventos del audio
+    audioElement.addEventListener('play', () => {
+      isPlaying = true;
+      if (playIcon) playIcon.classList.add('hidden');
+      if (pauseIcon) pauseIcon.classList.remove('hidden');
+    });
+    
+    audioElement.addEventListener('pause', () => {
+      isPlaying = false;
+      if (playIcon) playIcon.classList.remove('hidden');
+      if (pauseIcon) pauseIcon.classList.add('hidden');
+    });
+    
+    audioElement.addEventListener('error', (e) => {
+      console.error('Error en el audio:', e);
+      if (currentTrackEl) {
+        currentTrackEl.textContent = 'Error al cargar';
+      }
+    });
+    
+    // Simular progreso para stream en vivo
+    audioElement.addEventListener('timeupdate', () => {
+      if (progressBar && !isNaN(audioElement.duration)) {
+        const progress = (audioElement.currentTime / audioElement.duration) * 100;
+        progressBar.style.width = `${progress}%`;
+      } else if (progressBar && isPlaying) {
+        // Para streams en vivo sin duración, mostrar barra completa
+        progressBar.style.width = '100%';
+      }
+    });
+    
+    // Reproducir automáticamente cuando detecte cualquier interacción del usuario
+    let autoplayAttempted = false;
+    let userInteracted = false;
+    
+    const autoPlay = async () => {
+      // Solo intentar una vez
+      if (autoplayAttempted) return;
+      autoplayAttempted = true;
+      
+      try {
+        const source = audioElement.querySelector('source') as HTMLSourceElement;
+        if (!source || !source.src) {
+          return;
+        }
+        
+        // Cargar el audio si no está cargado
+        if (audioElement.readyState === 0) {
+          audioElement.load();
+        }
+        
+        // Esperar a que el audio esté listo
+        await new Promise((resolve) => {
+          if (audioElement.readyState >= 2) {
+            resolve(undefined);
+          } else {
+            audioElement.addEventListener('canplay', resolve, { once: true });
+            audioElement.addEventListener('loadeddata', resolve, { once: true });
+            setTimeout(resolve, 2000);
+          }
+        });
+        
+        // Intentar reproducir
+        await audioElement.play();
+        isPlaying = true;
+        playIcon?.classList.add('hidden');
+        pauseIcon?.classList.remove('hidden');
+        
+        if (progressBar) {
+          progressBar.style.width = '100%';
+        }
+        
+        if (currentTrackEl) {
+          currentTrackEl.textContent = 'Reproduciendo...';
+        }
+      } catch (error: any) {
+        // Si falla, resetear el flag para intentar de nuevo después de interacción
+        if (error.name === 'NotAllowedError') {
+          autoplayAttempted = false;
+        }
+      }
+    };
+    
+    // Detectar cualquier interacción del usuario y reproducir automáticamente
+    const handleUserInteraction = () => {
+      if (!userInteracted && !autoplayAttempted) {
+        userInteracted = true;
+        // Reproducir inmediatamente después de la interacción
+        autoPlay();
+      }
+    };
+    
+    // Escuchar múltiples tipos de interacción (sin once para capturar cualquier interacción temprana)
+    const interactionEvents = ['click', 'touchstart', 'keydown', 'scroll', 'mousemove', 'pointerdown'];
+    interactionEvents.forEach(eventType => {
+      document.addEventListener(eventType, handleUserInteraction, { passive: true });
+      window.addEventListener(eventType, handleUserInteraction, { passive: true });
+    });
+    
+    // También intentar después de 1 segundo - si el usuario ya interactuó, funcionará
+    setTimeout(() => {
+      if (!autoplayAttempted) {
+        autoPlay();
+      }
+    }, 1000);
+  });
+</script>
+
+<style>
+  .custom-radio-player {
+    width: 100%;
+  }
+  
+  #volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-radio-neon);
+    cursor: pointer;
+  }
+  
+  #volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-radio-neon);
+    cursor: pointer;
+    border: none;
+  }
+</style>

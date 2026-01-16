@@ -1,0 +1,49 @@
+---
+import Icons from "./Icons.astro";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="glass border-t border-radio-neon/30 py-12 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-t from-radio-gray/50 to-transparent"></div>
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <div class="animate-slide-in-up">
+        <div class="flex items-center gap-2 mb-4">
+          <Icons name="radio" class="text-radio-neon animate-float" size={24} />
+          <h3 class="font-title text-xl text-transparent bg-clip-text bg-gradient-to-r from-radio-neon to-radio-cyan tracking-widest">
+            RADIO TIZAYUCA DIGITAL
+          </h3>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          La mejor radio digital de Tizayuca. Música, noticias y entretenimiento 24/7.
+        </p>
+      </div>
+      
+      <div class="animate-slide-in-up" style="animation-delay: 0.1s;">
+        <h4 class="font-title text-lg text-transparent bg-clip-text bg-gradient-to-r from-radio-cyan to-radio-neon mb-4 tracking-wide">ENLACES RÁPIDOS</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#programacion" class="hover:text-radio-neon transition-colors flex items-center gap-2"><Icons name="calendar" size={14} /> Programación</a></li>
+          <li><a href="#shows" class="hover:text-radio-neon transition-colors flex items-center gap-2"><Icons name="music" size={14} /> Shows</a></li>
+          <li><a href="#podcasts" class="hover:text-radio-neon transition-colors flex items-center gap-2"><Icons name="mic" size={14} /> Podcasts</a></li>
+          <li><a href="#contacto" class="hover:text-radio-neon transition-colors flex items-center gap-2"><Icons name="external-link" size={14} /> Contacto</a></li>
+        </ul>
+      </div>
+      
+      <div class="animate-slide-in-up" style="animation-delay: 0.2s;">
+        <h4 class="font-title text-lg text-transparent bg-clip-text bg-gradient-to-r from-radio-magenta to-radio-cyan mb-4 tracking-wide">CONTACTO</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li class="flex items-center gap-2">Email: contacto@radiotizayuca.com</li>
+          <li class="flex items-center gap-2">Teléfono: (55) 1234-5678</li>
+          <li class="flex items-center gap-2">Tizayuca, Hidalgo, México</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="border-t border-radio-neon/20 pt-8 text-center">
+      <p class="text-gray-500 text-sm">
+        © {currentYear} Radio Tizayuca Digital. Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+</footer>

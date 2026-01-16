@@ -1,0 +1,82 @@
+---
+// Componente del reproductor de radio - URL directa del servidor
+const playerUrl = 'https://sp3.servidorrprivado.com/cp/widgets/player/?p=8010';
+---
+
+<div class="radio-player-container w-full h-full">
+  <iframe
+    id="radio-player-iframe"
+    src={playerUrl}
+    class="w-full h-full border-0"
+    allow="autoplay; encrypted-media; microphone"
+    sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-presentation allow-modals allow-top-navigation-by-user-activation"
+    referrerpolicy="strict-origin-when-cross-origin"
+    loading="eager"
+    title="Reproductor de Radio Tizayuca Digital"
+  ></iframe>
+</div>
+
+<script>
+  // Protección adicional: prevenir que se abra en otra pestaña
+  document.addEventListener('DOMContentLoaded', () => {
+    const iframe = document.getElementById('radio-player-iframe') as HTMLIFrameElement;
+    
+    if (iframe) {
+      // Asegurar que el iframe esté cargado
+      iframe.addEventListener('load', () => {
+        console.log('Radio player iframe loaded');
+        
+        try {
+          // Intentar comunicarse con el iframe (solo si está en el mismo origen)
+          const iframeWindow = iframe.contentWindow;
+          if (iframeWindow) {
+            // Agregar listener para prevenir navegación no autorizada
+            iframeWindow.addEventListener('beforeunload', (e: BeforeUnloadEvent) => {
+              // Solo permitir navegación si viene de nuestro dominio
+              const currentOrigin = window.location.origin;
+              const target = e.target as Window;
+              if (target?.location?.href && !target.location.href.includes(currentOrigin)) {
+                e.preventDefault();
+              }
+            });
+          }
+        } catch (error) {
+          // Error esperado si el iframe está en otro origen (CORS)
+          // Esto es normal y significa que las protecciones están activas
+        }
+      });
+      
+      // Manejar errores de carga
+      iframe.addEventListener('error', () => {
+        console.error('Error loading radio player iframe');
+      });
+    }
+  });
+
+  // Prevenir que se abra el iframe en otra pestaña mediante drag & drop
+  document.addEventListener('dragstart', (e: DragEvent) => {
+    const target = e.target as HTMLElement;
+    if (target?.closest('#radio-player-iframe')) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+<style>
+  .radio-player-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    min-height: 80px;
+  }
+
+  .radio-player-container iframe {
+    pointer-events: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 80px;
+    border: none;
+    overflow: visible;
+  }
+</style>

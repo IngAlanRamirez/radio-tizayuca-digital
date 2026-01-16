@@ -1,0 +1,214 @@
+---
+// Página de preview para la imagen Open Graph
+// Abre esta página en el navegador y toma un screenshot
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio Tizayuca Digital - Open Graph Image Preview</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@600&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 1200px;
+      height: 630px;
+      background: linear-gradient(135deg, #1B0F3A 0%, #2A2A3C 50%, #1B0F3A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    
+    /* Efectos de fondo */
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+    }
+    
+    .glow-1 {
+      width: 400px;
+      height: 400px;
+      background: #2EF2C2;
+      top: -100px;
+      left: -100px;
+    }
+    
+    .glow-2 {
+      width: 500px;
+      height: 500px;
+      background: #C84BFF;
+      bottom: -150px;
+      right: -150px;
+    }
+    
+    .glow-3 {
+      width: 300px;
+      height: 300px;
+      background: #3DA9FC;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    /* Contenedor principal */
+    .container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 60px;
+    }
+    
+    /* Logo/Icono */
+    .logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 40px;
+      background: rgba(46, 242, 194, 0.2);
+      border: 3px solid #2EF2C2;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(46, 242, 194, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 40px rgba(46, 242, 194, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 60px rgba(46, 242, 194, 0.8);
+      }
+    }
+    
+    .logo svg {
+      width: 60px;
+      height: 60px;
+      fill: #2EF2C2;
+    }
+    
+    /* Título */
+    .title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 30px;
+      letter-spacing: 0.1em;
+    }
+    
+    .title-word {
+      display: block;
+      text-shadow: 0 0 30px currentColor;
+    }
+    
+    .word-1 {
+      color: #2EF2C2;
+    }
+    
+    .word-2 {
+      color: #3DA9FC;
+    }
+    
+    .word-3 {
+      color: #C84BFF;
+    }
+    
+    /* Subtítulo */
+    .subtitle {
+      font-size: 32px;
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Tagline */
+    .tagline {
+      font-size: 24px;
+      color: #B0B0B0;
+      font-weight: 400;
+      max-width: 800px;
+      margin: 0 auto;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Badge EN VIVO */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(220, 38, 38, 0.2);
+      border: 2px solid rgba(220, 38, 38, 0.5);
+      padding: 12px 24px;
+      border-radius: 50px;
+      margin-top: 30px;
+      font-size: 20px;
+      color: #FF6B6B;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+    }
+    
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      background: #FF6B6B;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #FF6B6B;
+    }
+  </style>
+</head>
+<body>
+  <!-- Efectos de fondo -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+  
+  <!-- Contenedor principal -->
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+    
+    <!-- Título -->
+    <h1 class="title">
+      <span class="title-word word-1">RADIO</span>
+      <span class="title-word word-2">TIZAYUCA</span>
+      <span class="title-word word-3">DIGITAL</span>
+    </h1>
+    
+    <!-- Subtítulo -->
+    <p class="subtitle">La mejor radio digital de Tizayuca</p>
+    
+    <!-- Tagline -->
+    <p class="tagline">Música, noticias y entretenimiento 24/7</p>
+    
+    <!-- Badge EN VIVO -->
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span>EN VIVO</span>
+    </div>
+  </div>
+</body>
+</html>

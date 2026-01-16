@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://radiotizayuca.com/sitemap.xml
+
+# Crawl-delay (opcional, ajustar según necesidades)
+Crawl-delay: 1

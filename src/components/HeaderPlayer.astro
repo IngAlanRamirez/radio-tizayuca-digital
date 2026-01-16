@@ -1,0 +1,42 @@
+---
+import CustomRadioPlayer from "./CustomRadioPlayer.astro";
+import Icons from "./Icons.astro";
+
+const isLive = true;
+---
+
+<header class="sticky top-0 z-50 glass border-b border-radio-neon/30 animate-slide-in-up">
+  <div class="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
+    <!-- Layout móvil: apilado verticalmente -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
+      <!-- Logo / Brand -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <div class="animate-rotate-glow hidden sm:block">
+          <Icons name="radio" class="text-radio-neon" size={24} />
+        </div>
+        <div class="animate-rotate-glow sm:hidden">
+          <Icons name="radio" class="text-radio-neon" size={20} />
+        </div>
+        <h1 class="font-title text-base sm:text-lg md:text-xl lg:text-2xl text-gradient-animated tracking-widest whitespace-nowrap">
+          <span class="hidden sm:inline">RADIO TIZAYUCA</span>
+          <span class="sm:hidden">RADIO TIZAYUCA</span>
+        </h1>
+        {isLive && (
+          <div class="flex items-center gap-1.5 sm:gap-2 glass px-2 sm:px-3 py-0.5 sm:py-1 rounded-full border border-red-500/30 animate-pulse-glow flex-shrink-0">
+            <span class="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-full w-full bg-red-500"></span>
+            </span>
+            <span class="text-[10px] sm:text-xs font-title text-red-400 uppercase tracking-widest whitespace-nowrap">EN VIVO</span>
+          </div>
+        )}
+      </div>
+
+      <!-- Player personalizado -->
+      <div class="flex-1 w-full md:max-w-2xl min-w-0">
+        <CustomRadioPlayer />
+      </div>
+    </div>
+  </div>
+</header>
+

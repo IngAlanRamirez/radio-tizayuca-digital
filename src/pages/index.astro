@@ -1,16 +1,52 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeaderPlayer from "../components/HeaderPlayer.astro";
+import Hero from "../components/Hero.astro";
+import LiveShow from "../components/LiveShow.astro";
+import Schedule from "../components/Schedule.astro";
+import ShowsGrid from "../components/ShowsGrid.astro";
+import PodcastList from "../components/PodcastList.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import Footer from "../components/Footer.astro";
 
+const siteUrl = Astro.site || "https://radiotizayuca.com";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout 
+  title="Radio Tizayuca Digital - La mejor radio de Tizayuca" 
+  description="Escucha Radio Tizayuca Digital en vivo. Música, noticias y entretenimiento 24/7 para Tizayuca y toda la región."
+  keywords="radio tizayuca, radio digital, música en vivo, noticias tizayuca, entretenimiento, radio hidalgo, streaming radio, radio online tizayuca"
+>
+  <HeaderPlayer />
+  
+  <main itemscope itemtype="https://schema.org/RadioStation">
+    <Hero />
+    <LiveShow />
+    <section id="programacion" aria-label="Programación semanal">
+      <Schedule />
+    </section>
+    <section id="shows" aria-label="Nuestros shows">
+      <ShowsGrid />
+    </section>
+    <section id="podcasts" aria-label="Podcasts y repeticiones">
+      <PodcastList />
+    </section>
+    <SocialLinks />
+  </main>
+  
+  <Footer />
+  
+  <!-- Structured Data adicional para BreadcrumbList -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Inicio",
+        "item": siteUrl
+      }
+    ]
+  })} />
+</BaseLayout>

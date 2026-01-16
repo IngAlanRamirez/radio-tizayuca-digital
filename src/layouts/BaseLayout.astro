@@ -1,0 +1,120 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: string;
+  url?: string;
+  keywords?: string;
+  author?: string;
+}
+
+const siteUrl = Astro.site || "https://radiotizayuca.com";
+const canonicalUrl = Astro.url ? new URL(Astro.url.pathname, siteUrl).toString() : siteUrl;
+const { 
+  title = "Radio Tizayuca Digital - La mejor radio de Tizayuca",
+  description = "Escucha Radio Tizayuca Digital en vivo. Música, noticias y entretenimiento 24/7 para Tizayuca y toda la región.",
+  image = `${siteUrl}/og-image.jpg`,
+  type = "website",
+  url = canonicalUrl,
+  keywords = "radio tizayuca, radio digital, música en vivo, noticias tizayuca, entretenimiento, radio hidalgo, streaming radio",
+  author = "Radio Tizayuca Digital"
+} = Astro.props;
+
+const fullTitle = title.includes("Radio Tizayuca Digital") ? title : `${title} | Radio Tizayuca Digital`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>{fullTitle}</title>
+    <meta name="title" content={fullTitle} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={author} />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="Spanish" />
+    <meta name="revisit-after" content="7 days" />
+    <link rel="canonical" href={canonicalUrl} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Radio Tizayuca Digital" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={url} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={fullTitle} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    
+    <!-- Optimización de fuentes: preconnect y preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link 
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Inter:wght@400;500;600&display=swap" 
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    >
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    </noscript>
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "RadioStation",
+      "name": "Radio Tizayuca Digital",
+      "description": description,
+      "url": siteUrl,
+      "logo": `${siteUrl}/favicon.svg`,
+      "image": image,
+      "sameAs": [
+        "https://facebook.com/radiotizayuca",
+        "https://instagram.com/radiotizayuca",
+        "https://twitter.com/radiotizayuca",
+        "https://youtube.com/radiotizayuca",
+        "https://tiktok.com/@radiotizayuca"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tizayuca",
+        "addressRegion": "Hidalgo",
+        "addressCountry": "MX"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Tizayuca"
+      },
+      "broadcastFrequency": {
+        "@type": "BroadcastFrequencySpecification",
+        "broadcastFrequencyValue": "Digital Streaming"
+      }
+    })} />
+    
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="bg-radio-dark text-white font-body min-h-screen">
+    <slot />
+  </body>
+</html>
